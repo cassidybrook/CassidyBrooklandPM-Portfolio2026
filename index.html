@@ -1,0 +1,961 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cassidy Brookland Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: a product manager's portfolio, calm, editorial, outcome-led
+   IDEA the clarity of a well-made SaaS product page applied to case studies
+   PICTURE outcome panels and system diagrams drawn in CSS: accuracy bars, ecosystems, flows, timelines
+   COLOUR cream and white grounds, beige panels, taupe accents, charcoal ink (Cassidy's palette)
+   TYPE Inter Tight 600 for display, Inter for text
+   LAYOUT laptop: headline left, outcomes panel right; case pages: heading column + content; phone: single column */
+:root{color-scheme:light dark;
+--bg:light-dark(#fbf9f5,#1c1b19);
+--bg2:light-dark(#f2ece3,#23211e);
+--card:light-dark(#ffffff,#282622);
+--ink:light-dark(#2b2a27,#f2ede5);
+--mut:light-dark(#6b6358,#b8ad9f);
+--line:light-dark(#e4dccf,#3a3631);
+--acc:light-dark(#7a6450,#d0bca4);
+--accs:light-dark(#efe6da,#332d26);
+--dark:light-dark(#2b2a27,#f2ede5);
+--darkfg:light-dark(#fbf9f5,#1c1b19)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:124px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 Inter,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+h1,h2,h3,h4{font-family:"Inter Tight",Inter,system-ui,sans-serif;font-weight:600;letter-spacing:-.02em;line-height:1.08;text-wrap:balance;margin:0}
+h1{font-size:clamp(34px,4.6vw,54px)}
+h2{font-size:clamp(28px,3.2vw,40px)}
+h3{font-size:clamp(21px,2vw,26px);line-height:1.18}
+h4{font-size:17px;line-height:1.3;letter-spacing:-.01em}
+p{margin:0 0 1em}
+ul{margin:0;padding-left:1.15em}
+li{margin-bottom:6px}
+.wrap{max-width:1200px;margin:0 auto;padding-left:max(5vw,18px);padding-right:max(5vw,18px)}
+.band{padding-block:clamp(48px,7vw,96px)}
+.alt{background:var(--bg2)}
+.mut{color:var(--mut)}
+.lede{font-size:clamp(17px,1.5vw,19.5px);color:var(--mut);max-width:40em}
+.kicker{display:block;font-size:14.5px;font-weight:600;color:var(--acc);margin-bottom:12px}
+.rise{animation:rise .5s ease both}
+@keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){.rise,.fill i{animation:none!important}*{transition:none!important}}
+a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var(--acc);outline-offset:3px;border-radius:4px}
+
+/* nav */
+.nav{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;flex-wrap:nowrap;align-items:center;justify-content:space-between;gap:20px;height:64px}
+.brand{flex:none}
+.brand{font-family:"Inter Tight",sans-serif;font-weight:600;font-size:17px;text-decoration:none}
+.nav ul{min-width:0;display:flex;flex-wrap:nowrap;gap:22px;list-style:none;margin:0;padding:0;overflow-x:auto;scrollbar-width:none}
+.nav ul::-webkit-scrollbar{display:none}
+.nav li{flex:none}
+.nav li{margin:0}
+.nav ul a{display:inline-flex;align-items:center;min-height:40px;border-bottom:2px solid transparent;text-decoration:none;font-size:15px;color:var(--mut);font-weight:500}
+.nav ul a:hover,.nav ul a:focus-visible,.nav ul a.on{color:var(--ink)}
+.nav ul a.on{border-color:var(--ink)}
+
+/* buttons */
+.btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:0 20px;border-radius:999px;font:600 15.5px Inter,sans-serif;text-decoration:none;border:1px solid var(--dark);background:var(--dark);color:var(--darkfg);cursor:pointer;transition:transform .2s,border-color .2s}
+.btn:hover{transform:translateY(-1px)}
+.btn.ghost{background:transparent;color:var(--ink);border-color:var(--line)}
+.btn.ghost:hover{border-color:var(--ink)}
+.small{min-height:40px;padding:0 14px;font-size:14px}
+
+/* hero */
+.hero{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:center}
+.role{font-weight:600;color:var(--acc);margin-bottom:18px;font-size:15.5px}
+.hero h1{margin-bottom:22px}
+.panel{border:1px solid var(--line);border-radius:16px;background:var(--card);padding:clamp(20px,2.4vw,28px)}
+.panel h4{margin-bottom:4px}
+.panel .mut{font-size:14.5px}
+.mini{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;border-top:1px solid var(--line);margin-top:20px;padding-top:16px}
+.mini b{display:block;font-family:"Inter Tight",sans-serif;font-size:28px;font-weight:600;letter-spacing:-.02em}
+.mini span{font-size:13.5px;color:var(--mut)}
+
+/* bars */
+.bars{display:grid;gap:12px;margin-top:16px}
+.bar{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;align-items:baseline}
+.bar>span{font-size:14px;color:var(--mut)}
+.bar>b{font-family:"Inter Tight",sans-serif;font-size:20px;font-weight:600;white-space:nowrap}
+.fill{grid-column:1/-1;height:10px;border-radius:99px;background:var(--accs);overflow:hidden}
+.fill i{display:block;height:100%;border-radius:inherit;background:color-mix(in srgb,var(--mut) 55%,var(--line));animation:grow 1.1s cubic-bezier(.2,.7,.2,1) both}
+.fill i.a{background:var(--dark)}
+@keyframes grow{from{width:0}}
+.bars.big{gap:20px}
+.bars.big .fill{height:18px}
+.bars.big .bar>b{font-size:clamp(30px,4vw,44px)}
+.bars.big .bar>span{font-size:15.5px}
+
+/* home sections */
+.shead{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:12px 32px;margin-bottom:clamp(24px,3vw,40px)}
+.shead p{margin:0;max-width:34em}
+.group{font-size:15px;font-weight:600;color:var(--mut);margin:36px 0 14px;padding-top:18px;border-top:1px solid var(--line)}
+.group:first-of-type{margin-top:0}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.tile{border:1px solid var(--line);border-radius:14px;padding:22px;background:var(--card)}
+.tile h4{margin-bottom:6px}
+.tile p{margin:0;color:var(--mut);font-size:15.5px}
+.cases{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.ccard{display:flex;flex-direction:column;gap:14px;border:1px solid var(--line);border-radius:16px;padding:clamp(22px,2.6vw,32px);background:var(--card);text-decoration:none;transition:border-color .2s,transform .2s,box-shadow .2s}
+a.ccard:hover{border-color:var(--ink);transform:translateY(-2px);box-shadow:0 12px 30px -20px rgba(43,42,39,.45)}
+.ccard.feature{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:center}
+.ccard .stack{display:flex;flex-direction:column;gap:14px;height:100%}
+.ccard .go{font-weight:600;margin-top:auto}
+.ccard p{margin:0;color:var(--mut)}
+.ccard.plain{background:var(--bg2)}
+.tags{display:flex;flex-wrap:wrap;gap:6px}
+.tags span{font-size:13px;font-weight:500;padding:3px 10px;border-radius:99px;border:1px solid var(--line);color:var(--mut);background:var(--bg)}
+.tags span.flag{border-color:var(--acc);color:var(--ink);background:var(--accs)}
+.cm{display:flex;flex-wrap:wrap;gap:8px 28px;padding-top:14px;border-top:1px solid var(--line)}
+.cm b{display:block;font-family:"Inter Tight",sans-serif;font-size:22px;font-weight:600;white-space:nowrap}
+.cm span{font-size:13.5px;color:var(--mut)}
+.xp{list-style:none;padding:0;margin:0;border-top:1px solid var(--line)}
+.xp li{display:grid;grid-template-columns:minmax(0,11em) minmax(0,1fr);gap:clamp(12px,3vw,40px);padding:22px 0;border-bottom:1px solid var(--line);margin:0}
+.xp .when{font-weight:600;white-space:nowrap}
+.xp h4{margin-bottom:2px}
+.xp .where{display:block;color:var(--mut);font-size:15px;margin-bottom:6px}
+.xp p{margin:0 0 6px;max-width:48em}
+.xp a{color:var(--acc);font-weight:600}
+.contact{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center}
+.clist{display:grid;gap:12px}
+.crow{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;border:1px solid var(--line);border-radius:12px;padding:14px 16px;background:var(--card)}
+.crow span{display:block;font-size:13.5px;color:var(--mut)}
+.crow b{font-weight:600;overflow-wrap:anywhere}
+footer.site{border-top:1px solid var(--line);padding-block:28px;color:var(--mut);font-size:14.5px}
+footer.site .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
+
+/* case page */
+.back{display:inline-flex;align-items:center;gap:8px;min-height:44px;font-weight:600;text-decoration:none;color:var(--mut)}
+.back:hover{color:var(--ink)}
+.chead{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:clamp(24px,5vw,72px);align-items:start;margin-top:18px}
+.chead h1{font-size:clamp(32px,4.2vw,50px);margin-bottom:18px}
+.note{display:block;border:1px dashed var(--acc);background:var(--accs);color:var(--ink);border-radius:10px;padding:12px 14px;font-size:15px;margin:0 0 18px}
+.facts{margin:0;border-top:1px solid var(--line)}
+.facts div{display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:12px;padding:11px 0;border-bottom:1px solid var(--line)}
+.facts dt{font-weight:600;font-size:15px}.facts dd{margin:0;color:var(--mut);font-size:15px}
+.strip{display:grid;grid-template-columns:repeat(auto-fit,minmax(10.5em,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:14px;overflow:hidden;margin-top:clamp(28px,4vw,48px)}
+.strip div{background:var(--card);padding:20px}
+.strip b{display:block;font-family:"Inter Tight",sans-serif;font-size:clamp(26px,2.8vw,36px);font-weight:600;letter-spacing:-.02em;line-height:1.1;white-space:nowrap}
+.strip span{display:block;font-size:14px;color:var(--mut);margin-top:6px}
+.strip.target b{color:var(--acc)}
+.toc{position:sticky;top:64px;z-index:5;background:color-mix(in srgb,var(--bg) 94%,transparent);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-bottom:1px solid var(--line);margin-top:clamp(28px,4vw,48px)}
+.chips{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding-block:9px}
+.chips::-webkit-scrollbar{display:none}
+.chips a{flex:none;display:inline-flex;align-items:center;min-height:34px;padding:0 14px;border-radius:99px;font-size:14px;font-weight:500;color:var(--mut);text-decoration:none;border:1px solid transparent;transition:background .2s,color .2s}
+.chips a:hover{color:var(--ink);border-color:var(--line)}
+.chips a.on{background:var(--dark);color:var(--darkfg)}
+.jump{display:none;align-items:center;gap:12px;padding-block:8px}
+.jump span{font-size:13.5px;color:var(--mut);white-space:nowrap}
+.jump select{flex:1;min-height:44px;font:500 16px Inter,sans-serif;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:10px;padding:0 12px}
+.totop{position:fixed;right:max(2vw,16px);bottom:20px;z-index:20;min-height:44px;padding:0 16px;border-radius:99px;border:1px solid var(--dark);background:var(--dark);color:var(--darkfg);font:600 14.5px Inter,sans-serif;cursor:pointer;opacity:0;transform:translateY(10px);pointer-events:none;transition:opacity .2s,transform .2s}
+.totop.show{opacity:1;transform:none;pointer-events:auto}
+.sec{display:grid;grid-template-columns:minmax(0,15em) minmax(0,1fr);gap:clamp(20px,4vw,64px);padding-block:clamp(40px,5vw,64px);border-bottom:1px solid var(--line)}
+.sec>header .kicker{margin-bottom:8px}
+.sec>header h2{font-size:clamp(24px,2.4vw,30px);position:sticky;top:130px}
+.sec .body{max-width:48em}
+.sec .full{max-width:none}
+.pull{font-family:"Inter Tight",sans-serif;font-size:clamp(21px,2.2vw,27px);line-height:1.3;font-weight:500;letter-spacing:-.01em;border-left:3px solid var(--acc);padding:4px 0 4px 20px;margin:0 0 24px}
+
+/* diagrams */
+.flow{list-style:none;margin:8px 0 20px;padding:0;display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:28px}
+.flow li{position:relative;margin:0;border:1px solid var(--line);border-radius:12px;background:var(--card);padding:16px}
+.flow li:not(:last-child)::after{content:"";position:absolute;top:50%;right:-22px;width:16px;height:2px;background:var(--acc)}
+.flow li:not(:last-child)::before{content:"";position:absolute;top:calc(50% - 5px);right:-25px;border:5px solid transparent;border-left:6px solid var(--acc)}
+.flow b{display:block;font-family:"Inter Tight",sans-serif;font-weight:600;font-size:16px;margin-bottom:4px}
+.flow span{display:block;font-size:14px;color:var(--mut);line-height:1.45}
+.flow .n{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--accs);color:var(--ink);font-size:13px;font-weight:600;margin-bottom:8px}
+.flow li.hl{border-color:var(--ink);background:var(--accs)}
+.flow.wrapflow{grid-auto-flow:row;grid-template-columns:repeat(auto-fit,minmax(9.5em,1fr))}
+.flow.wrapflow li::after,.flow.wrapflow li::before{display:none}
+.cols3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.cols2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.cols4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.box{border:1px solid var(--line);border-radius:14px;padding:20px;background:var(--card)}
+.box h4{margin-bottom:10px}
+.box.acc{border-color:var(--acc);background:var(--accs)}
+.box ul,.box p{font-size:15.5px}
+.box .tag{display:inline-block;font-size:13px;font-weight:600;color:var(--acc);margin-bottom:6px}
+.check{list-style:none;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 20px;margin:0 0 1em}
+.check li{position:relative;padding-left:26px;margin:0}
+.check li::before{content:"";position:absolute;left:2px;top:7px;width:12px;height:7px;border-left:2px solid var(--acc);border-bottom:2px solid var(--acc);transform:rotate(-45deg)}
+.tl{list-style:none;margin:0;padding:0;position:relative}
+.tl::before{content:"";position:absolute;left:7px;top:8px;bottom:8px;width:2px;background:var(--line)}
+.tl li{position:relative;padding:0 0 22px 36px;margin:0}
+.tl li::before{content:"";position:absolute;left:0;top:5px;width:12px;height:12px;border-radius:50%;background:var(--bg);border:2px solid var(--acc)}
+.tl li.hl::before{background:var(--dark);border-color:var(--dark)}
+.tl b{display:block;font-family:"Inter Tight",sans-serif;font-weight:600;font-size:17px}
+.tl .ph{display:block;font-size:13.5px;font-weight:600;color:var(--acc)}
+.tl p{margin:2px 0 0;color:var(--mut);font-size:15.5px}
+.caps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;align-items:start}
+.cap{border:1px solid var(--line);border-radius:14px;background:var(--card);transition:border-color .2s}
+.cap[open]{border-color:var(--ink)}
+.cap summary{list-style:none;cursor:pointer;padding:18px 18px 16px;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:4px 12px;align-items:start}
+.cap summary::-webkit-details-marker{display:none}
+.cap .no{font-family:"Inter Tight",sans-serif;font-weight:600;color:var(--acc);font-size:15px;padding-top:1px}
+.cap summary h4{font-size:16.5px}
+.cap summary p{grid-column:2/3;margin:4px 0 0;font-size:14.5px;color:var(--mut);line-height:1.45}
+.cap .pm{font-size:20px;line-height:1;color:var(--mut);transition:transform .2s}
+.cap[open] .pm{transform:rotate(45deg)}
+.cap ul{padding:0 18px 18px 54px;font-size:15px}
+.cap.found{grid-column:1/-1;border-color:var(--acc);background:var(--accs)}
+.cap.found ul{columns:2;column-gap:32px}
+.dec{display:grid;border-top:1px solid var(--line)}
+.dec .row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1fr);gap:16px 28px;padding:18px 0;border-bottom:1px solid var(--line)}
+.dec .hd{font-size:13.5px;font-weight:600;color:var(--mut);padding-block:10px}
+.dec .row b{font-family:"Inter Tight",sans-serif;font-weight:600;font-size:16.5px;line-height:1.3}
+.dec .row span{font-size:15px;color:var(--mut)}
+.dec .row .out{color:var(--ink)}
+.vs{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:16px;align-items:stretch}
+.vs .arrow{display:grid;place-items:center;color:var(--acc);font-size:24px}
+.steps{list-style:none;margin:0;padding:0;counter-reset:s}
+.steps li{counter-increment:s;position:relative;padding:8px 0 8px 34px;border-bottom:1px solid var(--line);margin:0;font-size:15.5px}
+.steps li:last-child{border-bottom:0}
+.steps li::before{content:counter(s);position:absolute;left:0;top:9px;width:22px;height:22px;border-radius:50%;background:var(--bg2);color:var(--mut);font-size:12.5px;font-weight:600;display:grid;place-items:center}
+.box.acc .steps li::before{background:var(--card);color:var(--ink)}
+.ladder{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;align-items:end;margin:10px 0 4px}
+.ladder>div{border-left:1px solid var(--line);padding:0 14px}
+.ladder .col{background:var(--dark);border-radius:6px 6px 0 0;margin-bottom:10px;opacity:.85}
+.ladder>div:nth-child(-n+2) .col{background:var(--acc)}
+.ladder b{display:block;font-family:"Inter Tight",sans-serif;font-size:clamp(22px,2.6vw,30px);font-weight:600;white-space:nowrap}
+.ladder span{display:block;font-size:14px;color:var(--mut)}
+.quote{margin:0;padding:clamp(28px,4vw,48px);border-radius:18px;background:var(--dark);color:var(--darkfg)}
+.quote p{font-family:"Inter Tight",sans-serif;font-size:clamp(21px,2.4vw,30px);line-height:1.3;font-weight:500;letter-spacing:-.01em;margin:0}
+.arch{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:40px;margin:8px 0 10px}
+.arch .node{position:relative;border:1px solid var(--line);border-radius:12px;padding:16px;background:var(--card)}
+.arch .node b{display:block;font-family:"Inter Tight",sans-serif;font-weight:600}
+.arch .node span{font-size:14px;color:var(--mut)}
+.arch .node:not(:last-child)::after{content:attr(data-l);position:absolute;left:100%;top:50%;width:40px;transform:translateY(-150%);font-size:11.5px;color:var(--acc);text-align:center;line-height:1.1}
+.arch .node:not(:last-child)::before{content:"";position:absolute;left:calc(100% + 6px);top:50%;width:28px;height:2px;background:var(--acc)}
+.loop{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;counter-reset:l}
+.loop div{counter-increment:l;border:1px solid var(--line);border-radius:12px;padding:16px;background:var(--card)}
+.loop div::before{content:counter(l);display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--accs);color:var(--ink);font-size:13px;font-weight:600;margin-bottom:8px}
+.loop b{display:block;font-family:"Inter Tight",sans-serif;font-weight:600}
+.loop span{font-size:14.5px;color:var(--mut)}
+.formula{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin:8px 0 18px}
+.formula div{border:1px solid var(--line);border-radius:12px;padding:14px 18px;background:var(--card)}
+.formula div.res{background:var(--dark);color:var(--darkfg);border-color:var(--dark)}
+.formula b{display:block;font-family:"Inter Tight",sans-serif;font-size:22px;font-weight:600;white-space:nowrap}
+.formula span{font-size:13.5px;opacity:.8}
+.formula i{font-style:normal;font-size:22px;color:var(--acc)}
+.states{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 16px}
+.states span{font-size:14px;font-weight:600;padding:6px 12px;border-radius:99px;border:1px solid var(--line);background:var(--card)}
+.states span.ok{background:var(--dark);color:var(--darkfg);border-color:var(--dark)}
+.states span.mid{background:var(--accs);border-color:var(--acc)}
+.nextc{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;padding-block:clamp(32px,4vw,48px)}
+.nextc a{display:flex;flex-direction:column;gap:2px;text-decoration:none;min-height:44px;min-width:min(100%,16em);max-width:30em;border:1px solid var(--line);border-radius:14px;padding:16px 20px;background:var(--card);transition:border-color .2s}
+.nextc a:hover{border-color:var(--ink)}
+.nextc a span{font-size:14px;color:var(--mut)}
+.nextc a b{font-family:"Inter Tight",sans-serif;font-weight:600;font-size:18px;line-height:1.3}
+
+.nextc a.r{text-align:right;margin-left:auto}
+.mt{margin-top:28px}
+.mt2{margin-top:40px}
+.cap-h{font-size:15px;font-weight:600;color:var(--mut);margin:0 0 12px}
+.fallback{max-width:44em;margin:15vh auto;padding:0 20px}
+
+@media(max-width:1000px){.caps{grid-template-columns:repeat(2,minmax(0,1fr))}.flow{grid-auto-flow:row;grid-template-columns:repeat(2,minmax(0,1fr))}.flow li::after,.flow li::before{display:none}.arch{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.arch .node::after,.arch .node::before{display:none}.cols4{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.about{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:48px;align-items:start}
+.about h2{margin:6px 0 14px}
+.about .lede{margin:0}
+.strengths{margin:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 28px}
+.strengths div{border-top:1px solid var(--line);padding-top:14px}
+.strengths dt{font-family:"Inter Tight",sans-serif;font-weight:600;font-size:17px;margin-bottom:4px}
+.strengths dd{margin:0;color:var(--mut);font-size:15.5px}
+.src{margin:0 0 12px;padding-left:18px}.src li{margin:0 0 8px}.src a{color:var(--acc)}
+@media(max-width:860px){.about{grid-template-columns:minmax(0,1fr);gap:28px}}
+@media(max-width:640px){.strengths{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:860px){.hero,.chead,.contact,.ccard.feature{grid-template-columns:minmax(0,1fr)}.grid3,.cols3{grid-template-columns:repeat(2,minmax(0,1fr))}.sec{grid-template-columns:minmax(0,1fr);gap:16px}.sec>header h2{position:static}.dec .row{grid-template-columns:minmax(0,1fr);gap:6px}.dec .hd{display:none}.dec .row span::before{content:attr(data-l);display:block;font-size:12.5px;font-weight:600;color:var(--mut);margin-bottom:2px}.loop{grid-template-columns:repeat(2,minmax(0,1fr))}.cap.found ul{columns:1}}
+@media(max-width:640px){.cases,.grid3,.cols3,.cols2,.cols4,.caps,.flow,.check,.loop,.arch{grid-template-columns:minmax(0,1fr)}.xp li{grid-template-columns:minmax(0,1fr);gap:4px}.vs{grid-template-columns:minmax(0,1fr)}.vs .arrow{transform:rotate(90deg)}.ladder{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:20px}.facts div{grid-template-columns:minmax(0,1fr);gap:0}.nav ul{gap:16px}.nav ul a{font-size:14.5px}.nav .wrap{gap:14px}.nav .brand{display:none}.nav ul{margin-left:0;width:100%}.nav:not(.incase) ul{justify-content:space-between}.brand{font-size:15.5px}.chips{display:none}.jump{display:flex}.nextc a.r{text-align:left;margin-left:0}.strip{grid-template-columns:repeat(2,minmax(0,1fr))}.strip div{padding:16px}.strip b{white-space:normal}}
+</style>
+</head>
+<body>
+<div id="app">
+  <div class="fallback">
+    <p class="role">Product Manager, Embedded &amp; Cloud Systems</p>
+    <h1>I build products that solve real problems, create meaningful customer value and deliver measurable business outcomes.</h1>
+    <p class="lede" style="margin-top:20px">Cassidy Brookland</p>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/preact@10.19.3/dist/preact.umd.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/preact@10.19.3/hooks/dist/hooks.umd.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/htm@3.1.1/dist/htm.umd.js"></script>
+<script>
+{
+const { h, render, Fragment } = preact;
+const { useState, useEffect } = preactHooks;
+const html = htm.bind(h);
+
+/* ---------- profile and shared data ---------- */
+const PROFILE = {
+  name: 'Cassidy Brookland',
+  role: 'Product Manager, Embedded & Cloud Systems',
+  headline: 'I build products that solve real problems, create meaningful customer value and deliver measurable business outcomes.',
+  support: 'My experience spans early-stage product development, hardware and software ecosystems, data quality, customer experience, platform development and commercial growth. I enjoy working at the intersection of customers, technology and business strategy.',
+  email: 'cassidybrookland2@gmail.com',
+  linkedin: 'https://linkedin.com/in/cassidybrookland',
+  linkedinLabel: 'linkedin.com/in/cassidybrookland'
+};
+
+const EXPERTISE = [
+  ['Product turnaround', 'Taking underperforming products to commercial viability by finding and fixing what stops customers from trusting and paying for them.'],
+  ['Strategy and roadmaps', 'Setting direction and prioritising across hardware, firmware, cloud and software by customer value, feasibility and commercial impact.'],
+  ['Connected product ecosystems', 'Working knowledge of sensors, embedded firmware, edge processing, gateways and cloud platforms, and what it takes to keep devices online and reliable in the field. Grounded in an electrical and software background.'],
+  ['Customer discovery and validation', 'Running pilots and structured feedback, and turning what customers say into clear requirements.'],
+  ['Data quality and trust', 'Defining accuracy in customer terms, measuring it and making data reliable enough to act on.'],
+  ['Commercialisation and platforms', 'Subscription models, channel and white-label partnerships, and integrations with CRM and billing.']
+];
+
+const EXPERIENCE = [
+  ['2026 to present', 'Product delivery manager', 'Energy management company',
+    ['Lead end-to-end delivery of load-control systems for school sites run by a government client, from scoping and hardware design to onboarding on a SaaS platform. Around 15 projects delivered, with 5 to 6 running at once. The systems reduce peak demand enough to avoid transformer upgrades.',
+     'Defined product requirements for internal tools, including a battery sizing tool that uses collected load data to calculate the capacity needed for additional buildings. It replaced a manual sizing process and supports battery upsell to the client.']],
+  ['2023 to 2026', 'Product manager, previously associate product manager', 'IoT venture studio',
+    ['Took a connected grain monitoring product from unreliable concept to commercial launch, owning the roadmap across hardware, firmware and software and leading a cross-functional engineering team.'], 'silo'],
+  ['2018 to 2023', 'Earlier career', 'Electrical trade and hardware product analysis',
+    ['Electrician designing and commissioning smart building, IoT and industrial control systems, then a part-time product analyst role testing temperature-sensitive vaccine transport hardware. Diplomas in software development and information systems.']]
+];
+
+const ABOUT = {
+  intro: 'I invest in the products I work on and care about whether they succeed, not only whether they ship. I came to product management from the electrical trade and software development, so I am comfortable in technical detail, but my focus is on customers, growth and the roadmap that connects them.',
+  strengths: [
+    ['Customer empathy', 'I start from how customers actually work. On the silo product, farmers were still running stock in spreadsheets because they could not trust the readings, so I defined accuracy in their terms and showed it in the app.'],
+    ['Strategic thinking', 'I set direction by customer value and commercial impact. I owned the silo roadmap through the turnaround and helped shape a white-label partnership with a grain supplier.'],
+    ['Analytical ability', 'I find the root cause before deciding what to build. Accuracy rose from about 25% to 92% after we traced errors through data validation, filtering, signal quality and radar requirements.'],
+    ['Technical fluency', 'I understand embedded systems, edge processing, gateways and cloud data, and the operational need for devices to stay online. That lets me work credibly with hardware, firmware and software engineers.'],
+    ['Execution', 'I turn ideas into defined, deliverable products. The referral programme went from a business idea to requirements across website, portal, CRM and billing, and I now deliver around 15 load-control projects for school sites.'],
+    ['Seeing edge cases early', 'I look for what will break before it does. In the referral programme, eligibility edge cases led me to launch with manual approval and automate once the rules were proven.']
+  ]
+};
+
+/* ---------- reusable components ---------- */
+const Strip = ({ items, target }) => html`<div class=${'strip' + (target ? ' target' : '')}>${items.map(([b, s]) => html`<div><b>${b}</b><span>${s}</span></div>`)}</div>`;
+
+const Facts = ({ items }) => html`<dl class="facts">${items.map(([k, v]) => html`<div><dt>${k}</dt><dd>${v}</dd></div>`)}</dl>`;
+
+const Flow = ({ steps, numbered, wrap, label, hl }) => html`
+  <ol class=${'flow' + (wrap ? ' wrapflow' : '')} aria-label=${label}>
+    ${steps.map(([b, s], i) => html`<li class=${hl === i ? 'hl' : ''}>${numbered && html`<span class="n">${i + 1}</span>`}<b>${b}</b>${s && html`<span>${s}</span>`}</li>`)}
+  </ol>`;
+
+const Bars = ({ items, big }) => html`
+  <div class=${'bars' + (big ? ' big' : '')} role="img" aria-label=${items.map(i => i[0] + ' ' + i[1]).join(', ')}>
+    ${items.map(([label, value, pct, acc]) => html`<div class="bar"><span>${label}</span><b>${value}</b><div class="fill"><i class=${acc ? 'a' : ''} style=${'width:' + pct + '%'}></i></div></div>`)}
+  </div>`;
+
+const Section = ({ id, label, title, full, children }) => html`
+  <section class="sec" id=${id}>
+    <header><span class="kicker">${label}</span><h2>${title}</h2></header>
+    <div class=${'body' + (full ? ' full' : '')}>${children}</div>
+  </section>`;
+
+const Boxes = ({ items, cols = 3 }) => html`
+  <div class=${cols === 2 ? 'cols2' : cols === 4 ? 'cols4' : 'cols3'}>
+    ${items.map(b => html`<div class=${'box' + (b.acc ? ' acc' : '')}>${b.tag && html`<span class="tag">${b.tag}</span>`}<h4>${b.title}</h4>${b.text && html`<p class="mut" style="margin:0 0 10px">${b.text}</p>`}${b.list && html`<ul>${b.list.map(l => html`<li>${l}</li>`)}</ul>`}${b.steps && html`<ol class="steps">${b.steps.map(l => html`<li>${l}</li>`)}</ol>`}</div>`)}
+  </div>`;
+
+const Timeline = ({ items }) => html`
+  <ol class="tl">${items.map(([ph, b, p, hl]) => html`<li class=${hl ? 'hl' : ''}><span class="ph">${ph}</span><b>${b}</b><p>${p}</p></li>`)}</ol>`;
+
+const Capabilities = ({ items }) => html`
+  <div class="caps">
+    ${items.map((c, i) => html`
+      <details class=${'cap' + (i === 0 ? ' found' : '')} open=${i === 0}>
+        <summary><span class="no">${String(i + 1).padStart(2, '0')}</span><h4>${c.t}</h4><span class="pm" aria-hidden="true">+</span><p>${c.p}</p></summary>
+        <ul>${c.l.map(l => html`<li>${l}</li>`)}</ul>
+      </details>`)}
+  </div>`;
+
+const Decisions = ({ rows, heads = ['Decision', 'Why it mattered', 'Outcome'] }) => html`
+  <div class="dec" role="table">
+    <div class="row hd" role="row">${heads.map(x => html`<div role="columnheader">${x}</div>`)}</div>
+    ${rows.map(([a, b, c]) => html`<div class="row" role="row"><b role="cell">${a}</b><span role="cell" data-l=${heads[1]}>${b}</span><span role="cell" class="out" data-l=${heads[2]}>${c}</span></div>`)}
+  </div>`;
+
+const Side = ({ s, acc }) => html`<div class=${'box' + (acc ? ' acc' : '')}>${s.tag && html`<span class="tag">${s.tag}</span>`}<h4>${s.title}</h4>${s.steps ? html`<ol class="steps">${s.steps.map(l => html`<li>${l}</li>`)}</ol>` : html`<ul>${s.list.map(l => html`<li>${l}</li>`)}</ul>`}</div>`;
+const VS = ({ a, b }) => html`<div class="vs"><${Side} s=${a} /><div class="arrow" aria-hidden="true">→</div><${Side} s=${b} acc /></div>`;
+
+const Quote = ({ text }) => html`<figure class="quote"><p>${text}</p></figure>`;
+const Check = ({ items }) => html`<ul class="check">${items.map(i => html`<li>${i}</li>`)}</ul>`;
+
+/* ---------- case study: silo monitoring ---------- */
+const SiloBody = () => html`
+  <${Section} id="s-overview" label="Overview" title="Inventory visibility without manual measurement">
+    <p>The product was a grain silo monitoring system that let farmers understand what was in their silos without relying on manual measurements. Radar and lidar sensors measured the grain surface, and the platform turned those readings into the figures farmers plan around:</p>
+    <${Check} items=${['Grain levels', 'Total tonnes stored', 'Expected run-out dates', 'Estimated refill dates', 'Stock availability and inventory levels']} />
+    <p class="cap-h mt">The product ecosystem</p>
+    <${Flow} label="Product ecosystem" steps=${[
+      ['Radar and lidar sensor', 'Measures distance to the grain surface'],
+      ['Embedded firmware', 'Signal processing, noise filtering, distance detection'],
+      ['Gateway', 'LoRaWAN and cellular links from remote farms'],
+      ['Cloud platform', 'Validation, filtering, predictions, device management'],
+      ['Customer app', 'Inventory, alerts, multi-farm views, reporting']
+    ]} />
+    <p class="mut" style="font-size:15px">A weakness in any layer showed up as a wrong number in the app, so the product had to be managed as one system.</p>
+  <//>
+
+  <${Section} id="s-problem" label="The problem" title="A promising concept customers could not rely on">
+    <p class="pull">How do you turn a technically promising concept into a reliable product that customers can trust and are willing to pay for?</p>
+    <p>The business had a concept and an initial working solution, but the data was unreliable. Readings were inconsistent, particularly as grain levels changed within a silo. In the first three months of the V1 radar pilots, around 25% of readings were accurate, and most of those came when silos were full: the moment the information matters least.</p>
+    <p>The stakes were high. When a silo ran out of feed, cows ate less and produced less milk: the company estimated that a day without feed can cut next-day milk output by about 30%, roughly $7,000 in lost revenue on an average New Zealand dairy farm. Poor accuracy undermined everything built on it. Farmers kept their spreadsheets, support conversations centred on inaccurate readings and usability, and the product was not commercially viable.</p>
+    <p>This was not a software problem. The causes ran through the hardware, the firmware's signal processing, the data pipeline and the application, and fixing it required a product approach across all of them.</p>
+    <p class="cap-h mt">What reliable data meant for customers</p>
+    <${Boxes} cols=${2} items=${[
+      { title: 'Safety', text: 'No more climbing silos to check levels by hand, reducing the risk of falls and supporting compliance with farm safety requirements.' },
+      { title: 'Milk production', text: 'A steady feed supply protects animal health and milk yield, avoiding losses when a silo runs empty.' },
+      { title: 'No emergency orders', text: 'Run-out predictions and alerts let farmers order on time instead of arranging last-minute deliveries.' },
+      { title: 'Supplier logistics', text: 'With visibility across customers, feed suppliers could plan deliveries in advance, with fuller loads and better routes.' }
+    ]} />
+  <//>
+
+  <${Section} id="s-role" label="My role" title="Accountable across the whole product ecosystem" full>
+    <p style="max-width:48em">Over nearly three years, first as associate product manager and then as product manager, I took the product from an unreliable concept to a commercially viable solution. I worked across the entire product ecosystem, from radar requirements to pricing, rather than managing a software backlog.</p>
+    <${Boxes} items=${[
+      { tag: 'What I owned', title: 'Product direction', acc: true, list: ['Product roadmap across hardware, firmware and software', 'Requirements for a new radar solution', 'Customer feedback and the requirements it produced', 'How accuracy was defined, validated and tracked', 'Prioritisation by customer value, technical feasibility and commercial impact', 'Customer-facing functionality that made the data actionable', 'The exclusive grain supplier partnership'] },
+      { tag: 'What I led with engineering', title: 'Cross-functional delivery', list: ['Root-cause analysis of inaccurate readings with firmware and hardware engineers', 'Approaches to improve measurement accuracy and consistency', 'Device reliability, connectivity and over-the-air updates', 'Validating what was working, what was not and where to invest', 'Leading software developers, hardware engineers and firmware engineers'] },
+      { tag: 'What the business achieved', title: 'Commercial outcomes', list: ['All 16 pilot customers converted to paying', 'Around 500 silos added per year by 2.5 years', 'More than 1,000 active devices', 'A white-labelled version through a grain supplier', 'The company\'s foundation product'] }
+    ]} />
+  <//>
+
+  <${Section} id="s-evolution" label="Product evolution" title="From concept to commercial scale">
+    <${Timeline} items=${[
+      ['Concept', 'V1 radar pilots', '16 pilot customers on the first radar. Around 25% of readings accurate in the first three months, mostly from full silos.'],
+      ['Validation', 'Finding the root causes', 'Accuracy measured by grain-level bucket, and inaccurate readings traced through signal quality, distance detection and floor detection.'],
+      ['Data quality', 'Making readings trustworthy', 'Calibration, validation, Kalman filtering, signal-to-noise monitoring and gap handling, checked with pilot customers.'],
+      ['Next generation', 'Requirements for a new radar', 'Where firmware and filtering could not overcome the first radar\'s limits, I defined requirements for a new radar from field data.'],
+      ['Experience', 'Making the data usable', 'Accuracy indicators, alerts, multi-farm views and inventory workflows that replaced spreadsheets.'],
+      ['Commercialisation', 'From pilots to paying customers', 'All 16 pilots converted. A grain supplier partnership created a white-labelled version of the product.', true],
+      ['Scale', 'Growth', 'Around 500 silos added per year by 2.5 years, and more than 1,000 active devices.', true]
+    ]} />
+  <//>
+
+  <${Section} id="s-capabilities" label="Product capabilities" title="Nine capability areas, each tied to a customer or business problem" full>
+    <p style="max-width:48em">Data quality was the foundation. Once customers could trust the reading, every other capability, from alerts to partnerships, had something reliable to build on. Open an area to see what it covered.</p>
+    <${Capabilities} items=${[
+      { t: 'Data quality and accuracy', p: 'Farmers needed to trust the data before they would use it for inventory and purchasing decisions. Improving it unlocked the rest of the product.', l: ['Sensor calibration', 'Data validation', 'Reliable data synchronisation', 'Handling data gaps', 'Kalman filtering to stabilise readings', 'Accuracy tracked by grain-level bucket', 'Signal-to-noise ratio monitoring', 'Floor-level detection', 'Improved distance detection'] },
+      { t: 'Customer experience and usability', p: 'Farmers relied on spreadsheets because the original software did not make the data easy to understand or act on.', l: ['Simplified onboarding and device setup', 'Everyday app usability', 'Notifications and actionable alerts', 'User-specific views and permissions', 'Grouped views for multiple farm owners', 'Inventory management', 'Automated workflows replacing spreadsheets', 'Accuracy indicators that built trust in readings'] },
+      { t: 'Device performance and reliability', p: 'Devices on remote farms had to keep measuring consistently between visits, or data gaps returned.', l: ['Battery optimisation', 'Connectivity improvements', 'Uptime monitoring', 'Firmware stability', 'Consistent measurement performance'] },
+      { t: 'Connectivity and integrations', p: 'Readings had to reach the cloud reliably and connect with the tools customers and partners used.', l: ['Device pairing', 'Cloud synchronisation', 'Third-party integrations', 'API requirements'] },
+      { t: 'Updates and maintenance', p: 'Servicing devices across remote farms by hand would not scale with the fleet.', l: ['Over-the-air firmware updates', 'Device diagnostics', 'Remote troubleshooting', 'Less reliance on manual servicing'] },
+      { t: 'Insights and analytics', p: 'Raw levels were not enough. Customers needed to know how much stock they had and when to act.', l: ['Dashboards', 'Inventory reporting', 'Stock-level visibility', 'Refill and run-out predictions', 'Alerts that turned data into operational decisions'] },
+      { t: 'Security and permissions', p: 'Farm owners, staff and partners each needed access to the right data, and only that.', l: ['Data protection', 'User permissions', 'Access management', 'Security requirements'] },
+      { t: 'Commercialisation and monetisation', p: 'The product needed a repeatable revenue model and routes to market beyond direct sales.', l: ['Subscription of $500 per silo per year, covering gateway, two devices and the platform', 'Device replacement every three years included, with customer-owned hardware', 'Pricing tiers and consumable reorder opportunities', 'Partnerships with grain suppliers', 'White-label product opportunities'] },
+      { t: 'Operations and support', p: 'Moving from pilots to a fleet of more than 1,000 devices needed repeatable operations.', l: ['Manufacturing requirements', 'Device provisioning', 'Fleet management', 'Installation processes', 'Customer support tools'] }
+    ]} />
+  <//>
+
+  <${Section} id="s-workflow" label="Customer workflow" title="From spreadsheets to automated inventory insight" full>
+    <${VS}
+      a=${{ tag: 'Before', title: 'Manual stock management', steps: ['Measure silo levels manually', 'Record readings in spreadsheets', 'Calculate tonnes and run-out dates by hand', 'Act on outdated or estimated figures'] }}
+      b=${{ tag: 'After', title: 'Automated inventory insight', steps: ['Sensors report levels automatically', 'Tonnes and stock calculated in the platform', 'Run-out and refill dates predicted', 'Alerts prompt action before stock runs low'] }} />
+    <p class="mt" style="max-width:48em"><b>About two hours a week saved per farmer</b> by moving from spreadsheets to the platform. Just as important, run-out predictions and alerts helped farmers avoid running out of feed, protecting milk production and avoiding losses estimated at around $7,000 for a single day without feed. Automating this workflow also became the basis of the multi-farm upsell.</p>
+  <//>
+
+  <${Section} id="s-decisions" label="Product decisions" title="Decisions that connected technical work to customer outcomes" full>
+    <${Decisions} rows=${[
+      ['Prioritise data accuracy before new functionality', 'Every feature depended on the reading. More features on unreliable data would only have shown customers more wrong numbers.', 'Support moved from inaccuracy complaints to feature requests.'],
+      ['Treat hardware performance and software usability as one problem', 'Many usability complaints traced back to signal quality, not interface design.', 'Fixes were made at the layer that caused the problem, not patched in the app.'],
+      ['Validate improvements through customer pilots', 'Changes had to work in real silos and matter to real customers before they scaled.', 'All 16 pilot customers converted to paying.'],
+      ['Translate technical limitations into product requirements', 'The first radar\'s limits could not be solved in firmware or software alone.', 'Requirements for a new radar, grounded in field data.'],
+      ['Build one roadmap across technology layers', 'Hardware, firmware and software changes depended on each other and moved at different speeds.', 'Investment sequenced across all three layers.'],
+      ['Automate manual customer workflows', 'Farmers were still managing stock in spreadsheets.', 'About two hours a week saved per farmer, and a multi-farm upsell.']
+    ]} />
+  <//>
+
+  <${Section} id="s-results" label="Results" title="From unreliable pilots to commercial scale" full>
+    <div class="cols2" style="align-items:start">
+      <div class="box">
+        <h4>Measurement accuracy</h4>
+        <p class="mut" style="margin:0">Share of readings within 10% of the true level for their grain-level bucket.</p>
+        <${Bars} big items=${[['First three months of V1 pilots, mostly full silos', '~25%', 25], ['Across all grain-level buckets', '~92%', 92, true]]} />
+      </div>
+      <div class="box">
+        <h4>From pilots to commercial scale</h4>
+        <p class="mut" style="margin:0 0 16px">By the time I left the business.</p>
+        <div class="ladder" role="img" aria-label="Growth from 16 pilots to more than 1,000 active devices">
+          <div><div class="col" style="height:22px"></div><b>16</b><span>pilot customers</span></div>
+          <div><div class="col" style="height:22px"></div><b>16</b><span>converted to paying</span></div>
+          <div><div class="col" style="height:70px"></div><b>~500</b><span>silos added a year, 2.5 years in</span></div>
+          <div><div class="col" style="height:120px"></div><b>1,000+</b><span>active devices</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="mt">
+      <${VS}
+        a=${{ tag: 'Support before', title: 'Reliability issues', list: ['Inaccurate readings', 'Usability problems', 'Doubts about whether the data could be trusted'] }}
+        b=${{ tag: 'Support after', title: 'Feature-led conversations', list: ['Requests for new features', 'Customers building the product into daily operations'] }} />
+    </div>
+    <div class="cols2 mt">
+      <div class="box"><h4>Grain supplier partnership</h4><p style="margin:0">A grain supplier partnership created a white-labelled version of the product. The supplier also began using the system to plan its deliveries.</p></div>
+      <div class="box"><h4>Retention through the partner</h4><p style="margin:0">Customers who considered leaving were transitioned to the partner's customer success team rather than lost.</p></div>
+    </div>
+  <//>
+
+  <${Section} id="s-takeaway" label="Key takeaway" title="Trust is the product" full>
+    <${Quote} text="The biggest lesson was that a product is only as valuable as the trust customers have in it. Improving the underlying data quality unlocked the customer experience, commercial opportunities and scalability of the entire product." />
+  <//>`;
+
+/* ---------- case study: referral programme ---------- */
+const ReferralBody = () => html`
+  <${Section} id="r-overview" label="Overview" title="Turning word of mouth into an acquisition channel">
+    <p>An energy retailer entering the market wanted to use word-of-mouth referrals to acquire customers. The concept was simple: existing customers refer friends, and are rewarded when the referred customer joins and meets the qualifying conditions.</p>
+    <p>Delivering it was not. The programme needed one integrated experience across the website, an administration portal, the CRM and the billing system, for three user groups.</p>
+    <div class="mt"><${Boxes} items=${[
+      { title: 'Existing customers', text: 'Refer friends and receive credit.', list: ['A simple way to share a unique code', 'Clear reward conditions'] },
+      { title: 'New customers', text: 'Join through a referral.', list: ['Straightforward sign-up with a code', '$50 credit for joining'] },
+      { title: 'Administrators', text: 'Run the programme.', list: ['Visibility of referrers and codes', 'Control over approvals'] }
+    ]} /></div>
+  <//>
+
+  <${Section} id="r-problem" label="Problem and opportunity" title="A cost-effective channel that needed structure">
+    <p class="pull">Word-of-mouth referrals were valuable but unstructured. The opportunity was to make them trackable, manageable and rewarding.</p>
+    <p>The company needed a cost-effective way to acquire customers while encouraging existing customers to advocate for the brand. The product needed to:</p>
+    <${Check} items=${['Make referring a friend straightforward', 'Track referrals and referral codes', 'Show the status of each referral', 'Give administrators control over approval', 'Apply rewards accurately through billing', 'Issue rewards only when eligibility is met']} />
+  <//>
+
+  <${Section} id="r-role" label="My role" title="From business idea to defined product" full>
+    <p style="max-width:48em">I took a high-level business idea and turned it into a structured product, working with the Head of Innovation, Finance and Engineering.</p>
+    <${Boxes} items=${[
+      { tag: 'What I owned', title: 'Product definition', acc: true, list: ['Translating the business objective into functional requirements', 'Defining what each part of the product needed to do, and why', 'The administrator experience', 'The manual approval process and the path to automation'] },
+      { tag: 'What I defined with others', title: 'Cross-functional decisions', list: ['Eligibility and reward conditions, with Finance', 'System dependencies and CRM and billing integration, with Engineering', 'Programme scope and priorities, with the Head of Innovation'] },
+      { tag: 'Handover', title: 'Ongoing ownership', list: ['Programme handed over to the Head of Innovation', 'Head of Innovation became the ongoing point of contact'] }
+    ]} />
+  <//>
+
+  <${Section} id="r-solution" label="Solution" title="Three components, one programme" full>
+    <${Boxes} items=${[
+      { tag: 'Component 1', title: 'Customer referral experience', list: ['Referrals made through the website', 'A unique referral code for every referrer', 'Referral details captured and tracked', 'New customers join through the referral process'] },
+      { tag: 'Component 2', title: 'Administrator portal', list: ['View referrers and their codes', 'Track referral applications', 'Accept or decline each referral', 'Referrals created as opportunities in the CRM', 'An operational process for eligibility and approval'] },
+      { tag: 'Component 3', title: 'Billing integration', list: ['Credits applied through billing once approved', 'Rewards tied to the qualifying period', 'Eligibility checked before credit is issued'] }
+    ]} />
+    <p class="cap-h mt2">End-to-end referral journey</p>
+    <${Flow} wrap numbered hl=${6} label="Referral journey" steps=${[
+      ['Customer refers a friend'], ['New customer signs up'], ['Referral captured in the CRM'], ['Administrator reviews eligibility'], ['Referral approved'], ['Qualifying period completed'], ['Billing credit applied']
+    ]} />
+    <p class="cap-h mt2">System architecture</p>
+    <div class="arch" role="img" aria-label="Website to CRM to admin portal to billing">
+      <div class="node" data-l="code"><b>Website</b><span>Referral capture and sign-up</span></div>
+      <div class="node" data-l="record"><b>CRM</b><span>Referral recorded as an opportunity</span></div>
+      <div class="node" data-l="approved"><b>Admin portal</b><span>Review, accept or decline</span></div>
+      <div class="node"><b>Billing</b><span>Credit applied to the account</span></div>
+    </div>
+  <//>
+
+  <${Section} id="r-reward" label="Reward eligibility" title="Rewards tied to retention and good standing" full>
+    <${Boxes} cols=${2} items=${[
+      { tag: 'Referrer', title: '$50 credit', acc: true, steps: ['Referred friend joins', 'Friend stays with the retailer for three months', 'Referral approved by an administrator', '$50 credit applied through billing'] },
+      { tag: 'Referred customer', title: '$50 credit', steps: ['Joins using a referral code', 'Referrer is up to date with their billing', 'Referral approved by an administrator', '$50 credit applied through billing'] }
+    ]} />
+  <//>
+
+  <${Section} id="r-decisions" label="Key decisions" title="The decisions that shaped V1" full>
+    <${Decisions} heads=${['Decision', 'Choice', 'Why']} rows=${[
+      ['Reward value and structure', '$50 credit each for the referrer and the new customer', 'Meaningful for both sides, and delivered as bill credit'],
+      ['Qualifying period', 'Three months before the referrer is rewarded', 'Rewards customers who stay, not sign-ups alone'],
+      ['Eligibility', 'Referrer must be up to date with billing', 'Avoids rewarding accounts in arrears'],
+      ['Approval and billing', 'Credit applied only after approval', 'Keeps billing accurate and auditable'],
+      ['Manual versus automated approval', 'Manual approval in V1', 'Edge cases understood before rules are automated'],
+      ['CRM integration', 'Referrals tracked as opportunities', 'One view of referral status across teams']
+    ]} />
+  <//>
+
+  <${Section} id="r-evolution" label="Product evolution" title="Control first, then automation" full>
+    <${VS}
+      a=${{ tag: 'V1, delivered', title: 'Manual approval', list: ['Administrators review every referral', 'Eligibility rules validated in practice', 'Edge cases identified and documented'] }}
+      b=${{ tag: 'V2, planned', title: 'Automatic acceptance', list: ['Referrals accepted automatically when rules are met', 'Administrators handle exceptions only', 'Scales without adding operational effort'] }} />
+    <p class="mt" style="max-width:48em">Starting with operational control was deliberate: it validated the rules with real referrals before they were automated.</p>
+  <//>
+
+  <${Section} id="r-outcomes" label="Outcomes and handover" title="A working programme and a foundation for automation">
+    <${Check} items=${['A defined referral programme', 'A customer-facing referral journey', 'An administrator portal', 'CRM integration', 'Billing integration', 'An approval and reward process', 'A foundation for future automation']} />
+    <p class="mut mt">The programme was handed over to the Head of Innovation, who became the ongoing point of contact. Referral volumes, conversion and acquisition cost were measured after my involvement, so they are not included here.</p>
+  <//>
+
+  <${Section} id="r-learnings" label="Learnings" title="Understand the data model early" full>
+    <${Quote} text="One area I would approach differently is investing more time upfront in understanding the CRM's underlying data model and business definitions. This would have helped create clearer requirements, improve integration decisions and reduce ambiguity during delivery." />
+  <//>`;
+
+/* ---------- case study: Scope 2 planning assignment ---------- */
+const Scope2Body = () => html`
+  <${Section} id="e-ask" label="The ask" title="Three customer calls, one request">
+    <p class="pull">"Several customers have asked whether they can see their Scope 2 emissions in the dashboard. Their sustainability teams are reporting this manually today, in spreadsheets."</p>
+    <p>The brief: Sales had forwarded this after three customer calls in one month. My task was to produce the full plan for an energy monitoring SaaS platform: requirements, design, engineering tasks and a delivery plan.</p>
+    <p>I framed it as a retention feature first, for mid-size manufacturers and process plants already using the dashboard, with Sales using it for new customers once proven.</p>
+  <//>
+
+  <${Section} id="e-problem" label="The problem" title="The data was there; the emissions figure was not">
+    <p>Sustainability managers must report an annual Scope 2 figure and explain how it was calculated. The platform gave them the electricity data but not the emissions or the method, so they rebuilt the figure by hand every year.</p>
+    <${VS}
+      a=${{ tag: 'Today, every reporting cycle', title: 'Six manual steps', steps: ['Chase a year of electricity data, building by building', 'Copy it into a spreadsheet, risking double-counted sub-meters', 'Look up the grid emission factor, risking the wrong year', 'Calculate kWh × factor by hand, with unchecked formulas', 'Miss gaps where a meter was offline, under-reporting emissions', 'Rebuild the explanation whenever someone asks'] }}
+      b=${{ tag: 'Proposed V1', title: 'A reportable figure in the dashboard', steps: ['Electricity already in the platform', 'Only counted main meters make up the total', 'Factor stored with its source and year', 'Calculated per meter, per month', 'Gaps listed, with a readiness check', 'Method PDF and CSV ready to submit'] }} />
+  <//>
+
+  <${Section} id="e-users" label="Users" title="Designed for the person who signs off the number" full>
+    <${Boxes} items=${[
+      { tag: 'Primary, V1', title: 'Sustainability manager', acc: true, list: ['Produces the annual figure', 'Explains the method to auditors and stakeholders', 'Downloads, applies estimates and locks the year'] },
+      { tag: 'Internal, V1', title: 'Customer onboarding team', list: ['Sets up each building once', 'Marks which meters count', 'Enters the emission factor with its source'] },
+      { tag: 'Secondary', title: 'Energy and facility managers', list: ['See emissions next to the kWh they already track', 'View-only access in V1', 'More capability planned for V2'] }
+    ]} />
+  <//>
+
+  <${Section} id="e-scope" label="Scope" title="A narrow V1 that customers can stand behind" full>
+    <${Boxes} cols=${4} items=${[
+      { tag: 'V1', title: 'First release', acc: true, list: ['Location-based Scope 2 for one region', 'Building and company totals with the kWh behind them', 'Monthly views and filters', 'Completeness, gap list and readiness check', 'Labelled estimates for gaps', 'CSV and one-page method PDF', 'Locking a reported year', 'Three roles'] },
+      { tag: 'V2', title: 'Next release', list: ['Trend against previous years', 'Progress against targets', 'Email alerts', 'Read-only API for customers\' reporting tools'] },
+      { tag: 'Later', title: 'When demand is proven', list: ['Other provinces and countries', 'Market-based Scope 2', 'Hourly factors', 'Purchased steam, heating and cooling'] },
+      { tag: 'Out of scope', title: 'Deliberately excluded', list: ['Scope 1 and 3', 'On-site generation and storage', 'Shared-building splits', 'Offsets and forecasts'] }
+    ]} />
+  <//>
+
+  <${Section} id="e-method" label="Method and trust" title="Every figure explainable, nothing filled silently" full>
+    <div class="formula" role="img" aria-label="Electricity used times grid emission factor equals emissions; 1,000,000 kWh times 73 grams per kWh equals 73.0 tonnes CO2e">
+      <div><b>1,000,000 kWh</b><span>electricity from counted main meters</span></div><i>×</i>
+      <div><b>73 g CO2e/kWh</b><span>grid factor, 2024, provisional</span></div><i>=</i>
+      <div class="res"><b>73.0 t CO2e</b><span>location-based Scope 2</span></div>
+    </div>
+    <p style="max-width:48em">The worked example became a test case. Each factor is stored exactly as published, with its source, year and version, and never overwritten. Until a year's own factor is published, the latest one is used and labelled provisional.</p>
+    <p class="cap-h mt">Readiness check shown with every total</p>
+    <div class="states"><span class="ok">Ready</span><span class="mid">Ready with gaps</span><span>Not ready</span></div>
+    <${Flow} wrap numbered hl=${3} label="Reporting workflow" steps=${[
+      ['Check readiness', 'Company total and gap list for the year'],
+      ['Review gaps', 'Apply labelled estimates where needed'],
+      ['Export', 'CSV and one-page method PDF'],
+      ['Lock the year', 'Unlock only with a recorded reason']
+    ]} />
+  <//>
+
+  <${Section} id="e-decisions" label="Key decisions" title="Trade-offs I made in the plan" full>
+    <${Decisions} heads=${['Decision', 'Choice', 'Why']} rows=${[
+      ['Calculation method', 'Location-based only in V1', 'Customers hold no clean energy contracts, so a market-based figure adds work without value yet'],
+      ['Gaps in the data', 'Never filled silently; labelled estimates in V1', 'An under-reported year that looks complete damages trust more than a visible gap'],
+      ['What counts', 'Only main meters marked by onboarding', 'Prevents sub-meters being counted twice'],
+      ['Reported years', 'Locked, with unlock only by reason', 'Customers need a figure that does not move after they submit it'],
+      ['Success targets', 'Set after measuring the baseline in week 1', 'I removed made-up targets rather than present guesses as goals'],
+      ['Expertise gap', 'PM owns the method; an outside consultant reviews it', 'No in-house carbon accounting expertise']
+    ]} />
+  <//>
+
+  <${Section} id="e-delivery" label="Delivery plan" title="Three sprints to a customer pilot">
+    <p>Team of three backend and two frontend developers, with no dedicated designer or tester. 120 points estimated (76 backend, 44 frontend), committed High priority first so no sprint exceeds the team's pace.</p>
+    <${Timeline} items=${[
+      ['Sprint 1, weeks 1 to 2', 'Discover and set up', 'Customer calls, collecting their current spreadsheets, consultant method review, legal and roadmap checks. Data model, permissions and setup screens.'],
+      ['Sprint 2, weeks 3 to 4', 'Correct figures on screen', 'Calculation, summary and CSV export; main view and year picker. Done when the worked example passes on real buildings.'],
+      ['Sprint 3, weeks 5 to 6', 'Estimates, lock and pilot', 'Each of the three customers compares one site with their own spreadsheet. Every difference explained before wider rollout.', true]
+    ]} />
+  <//>
+
+  <${Section} id="e-risks" label="Risks and success" title="What could go wrong, and how success is judged" full>
+    <${Decisions} heads=${['Risk', 'Example', 'Mitigation']} rows=${[
+      ['Data', 'Wrong meters counted, or gaps hidden by 100% uptime', 'Nothing counts until onboarding marks it; completeness calculated from readings'],
+      ['Customer trust', 'Our figure differs from theirs, or changes after a factor revision', 'Consultant review, factor and source beside every figure, approval before a locked year changes'],
+      ['Delivery', 'Late answers from customers or the consultant', 'Sessions booked for week 1 and a re-plan in week 1'],
+      ['Experience', 'Emissions rise while kWh falls because the grid factor changed', 'Factor and year shown beside every figure']
+    ]} />
+    <p class="mt" style="max-width:48em"><b>Success:</b> all three customers report their annual figure from the dashboard, trust it, can explain it, lock and export it, return the next cycle and save hours against the week 1 baseline.</p>
+  <//>
+
+  <${Section} id="e-ai" label="How I used AI" title="AI as a drafting partner, with my judgement on top">
+    <p>I set up an AI workspace with the brief, my assumptions and rules, used it to draft the plan, check the worked calculation and build mockups, and used personas to find edge cases such as double-counted sub-meters, late data for a locked year and factor revisions.</p>
+    <p>Where its output was wrong for customers, I overruled it:</p>
+    <${Check} items=${['Moved gap estimates into V1', 'Removed made-up targets', 'Cut back a cluttered dashboard', 'Kept year-on-year trends out of V1', 'Replaced a disabled button with a clear note', 'Simplified the relock flow to a single Save']} />
+  <//>`;
+
+/* ---------- case registry: add new case studies here ---------- */
+const CASES = [
+  {
+    id: 'silo', short: 'Silo monitoring', group: 'End-to-end product ownership', feature: true,
+    kicker: 'Flagship case study',
+    title: 'Transforming an unreliable silo monitoring concept into a commercially viable product',
+    summary: 'A connected grain monitoring product with readings accurate only about a quarter of the time. I led it across hardware, firmware and software to 92% accuracy, paying customers and a grain supplier partnership.',
+    lede: 'A product turnaround across radar hardware, embedded firmware, signal processing, cloud and the customer application, from unreliable pilot data to a commercially viable product.',
+    tags: ['Product turnaround', 'Connected hardware', 'Commercialisation'],
+    card: [['25% to 92%', 'measurement accuracy'], ['16 of 16', 'pilots converted to paying'], ['1,000+', 'active devices']],
+    facts: [['Company', 'Agritech IoT venture'], ['Role', 'Associate product manager, then product manager'], ['Timeline', '2023 to 2026'], ['Team', 'Software, hardware and firmware engineers'], ['Customers', 'Farmers, from single-farm operations to owners of multiple farms'], ['Partner', 'Grain supplier, selling a white-labelled version'], ['Scope', 'Sensors, firmware, gateways, cloud, app, pricing and partnerships']],
+    strip: [['~92%', 'accuracy across all grain levels, up from ~25%'], ['16 of 16', 'pilot customers converted to paying'], ['~500', 'silos added per year by 2.5 years'], ['1,000+', 'active devices'], ['~2 hrs', 'saved per farmer each week']],
+    toc: [['s-overview', 'Overview'], ['s-problem', 'Problem'], ['s-role', 'My role'], ['s-evolution', 'Evolution'], ['s-capabilities', 'Capabilities'], ['s-workflow', 'Workflow'], ['s-decisions', 'Decisions'], ['s-results', 'Results'], ['s-takeaway', 'Takeaway']],
+    Body: SiloBody
+  },
+  {
+    id: 'referral', short: 'Referral programme', group: 'Features and platform capabilities',
+    kicker: 'Case study',
+    title: 'Building a customer referral programme for an energy retailer',
+    summary: 'Turned a business idea into a defined product across website, administration portal, CRM and billing, with eligibility rules and a deliberate path from manual to automated approval.',
+    lede: 'Business-led product definition: turning word of mouth into a structured, trackable acquisition channel, integrated across the website, an administration portal, CRM and billing.',
+    tags: ['Product definition', 'Growth', 'Platform integration'],
+    card: [['4 systems', 'website, portal, CRM, billing'], ['V1 to V2', 'manual to automated approval']],
+    facts: [['Company', 'Energy retailer entering the market'], ['Role', 'Product manager (contract)'], ['Worked with', 'Head of Innovation, Finance, Engineering'], ['Scope', 'Website, admin portal, CRM, billing']],
+    strip: [['3', 'user groups served'], ['4', 'systems integrated'], ['$50', 'credit for each side'], ['3 months', 'qualifying period']],
+    toc: [['r-overview', 'Overview'], ['r-problem', 'Problem'], ['r-role', 'My role'], ['r-solution', 'Solution'], ['r-reward', 'Eligibility'], ['r-decisions', 'Decisions'], ['r-evolution', 'Evolution'], ['r-outcomes', 'Outcomes'], ['r-learnings', 'Learnings']],
+    Body: ReferralBody
+  },
+  {
+    id: 'scope2', short: 'Scope 2 plan', group: 'Features and platform capabilities', flag: 'Product planning assignment',
+    kicker: 'Product planning assignment',
+    title: 'Planning Scope 2 emissions reporting for an energy monitoring platform',
+    summary: 'A full product plan written to a brief: requirements, users, scope, calculation method, design, engineering tasks, a three-sprint delivery plan and risks.',
+    lede: 'Customers were rebuilding their emissions figure by hand from data the platform already held. I planned a V1 that gives sustainability teams a figure they can report, explain and stand behind.',
+    note: 'A product planning assignment written to a brief. It is a plan, not shipped work.',
+    tags: ['Sustainability reporting', 'Energy data', 'Requirements and delivery'],
+    card: [['6', 'manual reporting steps addressed'], ['3 sprints', 'planned to a customer pilot']],
+    facts: [['Type', 'Product planning assignment'], ['Product', 'Energy monitoring SaaS dashboard'], ['Users', 'Sustainability managers, onboarding team, energy and facility managers'], ['Deliverables', 'Requirements, design, engineering tasks, delivery plan']],
+    strip: [['6', 'manual reporting steps addressed'], ['3', 'user roles defined'], ['120', 'story points across 3 sprints'], ['6 weeks', 'planned to a customer pilot']],
+    toc: [['e-ask', 'The ask'], ['e-problem', 'Problem'], ['e-users', 'Users'], ['e-scope', 'Scope'], ['e-method', 'Method'], ['e-decisions', 'Decisions'], ['e-delivery', 'Delivery'], ['e-risks', 'Risks'], ['e-ai', 'AI']],
+    Body: Scope2Body
+  }
+];
+
+/* Shorter pieces of work shown as cards without a full case study */
+const MORE = [
+  { group: 'Features and platform capabilities', kicker: 'Internal tool, current role', title: 'Battery sizing tool for school sites', summary: 'Defined the requirements for an internal tool that uses collected load data to calculate the battery capacity needed for additional buildings, so sites can avoid transformer upgrades. It replaced a manual sizing process for the delivery team and supports battery upsell to a government client.', tags: ['Internal tools', 'Energy data', 'Upsell'] }
+];
+
+/* ---------- page components ---------- */
+const Nav = ({ view }) => {
+  useEffect(() => {
+    const fit = () => {
+      const ul = document.querySelector('.nav ul'), a = ul && ul.querySelector('a.on');
+      if (!ul || !a) return;
+      const u = ul.getBoundingClientRect(), r = a.getBoundingClientRect();
+      ul.scrollLeft += (r.left + r.width / 2) - (u.left + u.width / 2);
+    };
+    fit();
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
+  }, [view]);
+  return html`
+  <nav class=${'nav' + (view === 'home' ? '' : ' incase')} aria-label="Main"><div class="wrap">
+    <a class="brand" href="#top">${PROFILE.name}</a>
+    <ul>
+      ${view === 'home' ? html`
+        <li><a href="#about">About</a></li>
+        <li><a href="#work">Work</a></li>
+        <li><a href="#expertise">Expertise</a></li>
+        <li><a href="#experience">Experience</a></li>` : html`
+        <li><a href="#top">Home</a></li>
+        ${CASES.map(c => html`<li><a href=${'#' + c.id} class=${c.id === view ? 'on' : ''} aria-current=${c.id === view ? 'page' : null}>${c.short}</a></li>`)}`}
+    </ul>
+  </div></nav>`;
+};
+
+const Tags = ({ c }) => html`<div class="tags">${c.flag && html`<span class="flag">${c.flag}</span>`}${c.tags.map(t => html`<span>${t}</span>`)}</div>`;
+
+const CaseCard = ({ c }) => html`
+  <a class=${'ccard' + (c.feature ? ' feature' : '')} href=${'#' + c.id}>
+    <div class="stack">
+      <${Tags} c=${c} />
+      <span class="kicker" style="margin:0">${c.kicker}</span>
+      <h3>${c.title}</h3>
+      <p>${c.summary}</p>
+      ${!c.feature && html`<div class="cm">${c.card.map(([b, s]) => html`<div><b>${b}</b><span>${s}</span></div>`)}</div>`}
+      <span class="go">Read case study →</span>
+    </div>
+    ${c.feature && html`<div>
+      <${Bars} items=${[['V1 pilot accuracy', '~25%', 25], ['After the turnaround', '~92%', 92, true]]} />
+      <div class="cm mt">${c.card.slice(1).map(([b, s]) => html`<div><b>${b}</b><span>${s}</span></div>`)}</div>
+    </div>`}
+  </a>`;
+
+const MoreCard = ({ m }) => html`
+  <div class="ccard plain">
+    <${Tags} c=${m} />
+    <span class="kicker" style="margin:0">${m.kicker}</span>
+    <h3>${m.title}</h3>
+    <p>${m.summary}</p>
+  </div>`;
+
+const Copy = ({ text }) => {
+  const [done, setDone] = useState('');
+  const go = () => {
+    try {
+      navigator.clipboard.writeText(text).then(() => setDone('Copied'), () => setDone('Select the address to copy'));
+    } catch (e) { setDone('Select the address to copy'); }
+  };
+  return html`<button class="btn ghost small" type="button" onClick=${go} aria-live="polite">${done || 'Copy email'}</button>`;
+};
+
+const Contact = () => html`
+  <section class="band alt" id="contact"><div class="wrap contact">
+    <div>
+      <h2>Let's talk</h2>
+      <p class="lede" style="margin-top:14px">I'm interested in product manager and senior product manager roles in connected products, IoT, energy and platform software.</p>
+    </div>
+    <div class="clist">
+      <div class="crow"><div><span>Email</span><b>${PROFILE.email}</b></div><${Copy} text=${PROFILE.email} /></div>
+      <div class="crow"><div><span>LinkedIn</span><b>${PROFILE.linkedinLabel}</b></div><a class="btn ghost small" href=${PROFILE.linkedin} target="_blank" rel="noopener">Open profile</a></div>
+    </div>
+  </div></section>`;
+
+const GROUPS = ['End-to-end product ownership', 'Features and platform capabilities'];
+
+const Home = () => html`
+  <main class="rise">
+    <section class="band" id="top"><div class="wrap hero">
+      <div>
+        <p class="role">${PROFILE.role}</p>
+        <h1>${PROFILE.headline}</h1>
+        <p class="lede">${PROFILE.support}</p>
+        <div class="btns">
+          <a class="btn" href="#silo">Read the flagship case study</a>
+        </div>
+      </div>
+      <aside class="panel" aria-label="Flagship outcome">
+        <h4>Product turnaround: silo monitoring</h4>
+        <p class="mut" style="margin:0">Measurement accuracy, from V1 pilots to commercial product</p>
+        <${Bars} items=${[['V1 pilots', '~25%', 25], ['After the turnaround', '~92%', 92, true]]} />
+        <div class="mini">
+          <div><b>16 of 16</b><span>pilots converted to paying</span></div>
+          <div><b>1,000+</b><span>active devices</span></div>
+        </div>
+      </aside>
+    </div></section>
+
+    <section class="band alt" id="about"><div class="wrap">
+      <div class="about">
+        <div><span class="kicker">About me</span><h2>Invested in the product, from the customer to the device</h2><p class="lede">${ABOUT.intro}</p></div>
+        <dl class="strengths">${ABOUT.strengths.map(([t, d]) => html`<div><dt>${t}</dt><dd>${d}</dd></div>`)}</dl>
+      </div>
+    </div></section>
+
+    <section class="band" id="expertise"><div class="wrap">
+      <div class="shead"><h2>Areas of expertise</h2><p class="mut">Where customers, technology and business strategy meet.</p></div>
+      <div class="grid3">${EXPERTISE.map(([t, d]) => html`<div class="tile"><h4>${t}</h4><p>${d}</p></div>`)}</div>
+    </div></section>
+
+    <section class="band alt" id="work"><div class="wrap">
+      <div class="shead"><h2>Selected work</h2><p class="mut">Company names are withheld. Assignment work is labelled as such.</p></div>
+      ${GROUPS.map(g => html`
+        <h3 class="group">${g}</h3>
+        <div class="cases">
+          ${CASES.filter(c => c.group === g).map(c => html`<${CaseCard} c=${c} />`)}
+          ${MORE.filter(m => m.group === g).map(m => html`<${MoreCard} m=${m} />`)}
+        </div>`)}
+    </div></section>
+
+    <section class="band" id="experience"><div class="wrap">
+      <div class="shead"><h2>Experience</h2><p class="mut">From the electrical trade to product management.</p></div>
+      <ol class="xp">${EXPERIENCE.map(([w, r, o, ps, link]) => html`<li><span class="when">${w}</span><div><h4>${r}</h4><span class="where">${o}</span>${ps.map((p, i) => html`<p>${p}${link && i === ps.length - 1 && html` <a href=${'#' + link}>Read the case study</a>`}</p>`)}</div></li>`)}</ol>
+    </div></section>
+
+  </main>`;
+
+const reduceMotion = () => window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+const Toc = ({ items }) => {
+  const [act, setAct] = useState(items[0][0]);
+  useEffect(() => {
+    const els = items.map(([id]) => document.getElementById(id)).filter(Boolean);
+    const spy = () => {
+      let cur = items[0][0];
+      for (const el of els) if (el.getBoundingClientRect().top < 160) cur = el.id;
+      setAct(cur);
+    };
+    spy();
+    window.addEventListener('scroll', spy, { passive: true });
+    return () => window.removeEventListener('scroll', spy);
+  }, [items]);
+  useEffect(() => {
+    const bar = document.querySelector('.chips'), a = bar && bar.querySelector('a.on');
+    if (bar && a) bar.scrollTo({ left: a.offsetLeft - bar.clientWidth / 2 + a.offsetWidth / 2, behavior: reduceMotion() ? 'auto' : 'smooth' });
+  }, [act]);
+  const go = (e, id) => {
+    if (e && e.preventDefault) e.preventDefault();
+    const el = document.getElementById(id);
+    if (!el) return;
+    el.scrollIntoView({ behavior: reduceMotion() ? 'auto' : 'smooth' });
+    try { history.replaceState(null, '', '#' + id); } catch (err) {}
+    setAct(id);
+  };
+  const idx = items.findIndex(t => t[0] === act);
+  return html`
+    <div class="toc"><div class="wrap tocin">
+      <nav class="chips" aria-label="Sections in this case study">
+        ${items.map(([id, l]) => html`<a href=${'#' + id} class=${act === id ? 'on' : ''} aria-current=${act === id ? 'true' : null} onClick=${e => go(e, id)}>${l}</a>`)}
+      </nav>
+      <label class="jump"><span>Section ${idx + 1} of ${items.length}</span>
+        <select id="section-jump" value=${act} onChange=${e => go(null, e.target.value)}>
+          ${items.map(([id, l]) => html`<option value=${id}>${l}</option>`)}
+        </select>
+      </label>
+    </div></div>`;
+};
+
+const BackTop = () => {
+  const [show, setShow] = useState(false);
+  useEffect(() => {
+    const f = () => setShow(window.scrollY > 900);
+    f();
+    window.addEventListener('scroll', f, { passive: true });
+    return () => window.removeEventListener('scroll', f);
+  }, []);
+  return html`<button class=${'totop' + (show ? ' show' : '')} type="button" aria-label="Back to top" tabindex=${show ? 0 : -1} onClick=${() => window.scrollTo({ top: 0, behavior: reduceMotion() ? 'auto' : 'smooth' })}>↑ Top</button>`;
+};
+
+const CasePage = ({ c }) => {
+  const i = CASES.indexOf(c);
+  const prev = CASES[i - 1], next = CASES[i + 1];
+  return html`
+  <main class="rise">
+    <div class="wrap" style="padding-top:20px">
+      <a class="back" href="#work">← All work</a>
+      <div class="chead">
+        <div>
+          <span class="kicker">${c.kicker}</span>
+          <h1>${c.title}</h1>
+          ${c.note && html`<p class="note">${c.note}</p>`}
+          <p class="lede">${c.lede}</p>
+          <div style="margin-top:18px"><${Tags} c=${c} /></div>
+        </div>
+        <${Facts} items=${c.facts} />
+      </div>
+      ${c.strip && html`<${Strip} items=${c.strip} />`}
+    </div>
+    <${Toc} items=${c.toc} />
+    <article class="wrap">
+      <${c.Body} />
+      <nav class="nextc" aria-label="More case studies">
+        ${prev ? html`<a href=${'#' + prev.id}><span>← Previous case study</span><b>${prev.short}</b></a>` : html`<a href="#work"><span>← Back to</span><b>All work</b></a>`}
+        ${next ? html`<a class="r" href=${'#' + next.id}><span>Next case study →</span><b>${next.short}</b></a>` : html`<a class="r" href="#work"><span>Back to →</span><b>All work</b></a>`}
+      </nav>
+    </article>
+    <${BackTop} />
+  </main>`;
+};
+
+const Footer = () => html`<footer class="site"><div class="wrap"><span>© ${new Date().getFullYear()} ${PROFILE.name}</span><span>${PROFILE.email}</span></div></footer>`;
+
+/* ---------- routing on the hash ---------- */
+const readHash = () => decodeURIComponent(location.hash.slice(1));
+
+const App = () => {
+  const [hash, setHash] = useState(readHash());
+  useEffect(() => {
+    const on = () => setHash(readHash());
+    window.addEventListener('hashchange', on);
+    return () => window.removeEventListener('hashchange', on);
+  }, []);
+  const c = CASES.find(x => x.id === hash || x.toc.some(t => t[0] === hash));
+  useEffect(() => {
+    document.title = c ? c.title + ' | ' + PROFILE.name : PROFILE.name + ' Portfolio';
+    const el = hash && hash !== 'top' && !(c && hash === c.id) ? document.getElementById(hash) : null;
+    if (el) el.scrollIntoView();
+    else window.scrollTo(0, 0);
+  }, [hash]);
+  return html`<${Fragment}><${Nav} view=${c ? c.id : 'home'} />${c ? html`<${CasePage} c=${c} key=${c.id} />` : html`<${Home} />`}<${Footer} /><//>`;
+};
+
+const root = document.getElementById('app');
+root.textContent = '';
+render(html`<${App} />`, root);
+}
+</script>
+</body>
+</html>
